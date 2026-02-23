@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To Go Quotes | Car Warranty Coverage</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+.hero-gradient {
+  background: linear-gradient(180deg,#f8f9fa 0%,#e0f0ff 100%);
+}
+</style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 pb-20">
+
+<!-- NAV -->
+<nav class="max-w-7xl mx-auto px-6 py-6 flex justify-between items-center">
+  <div class="text-xl font-black">To Go Quotes</div>
+  <div class="hidden sm:block text-sm font-semibold text-slate-500">
+    Trusted by thousands of drivers
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-gradient text-center py-20 px-6">
+  <h1 class="text-5xl font-black mb-6">
+    Car Warranty Coverage Starting at
+    <span class="text-blue-600">$99/month</span>
+  </h1>
+  <p class="text-xl text-slate-600 mb-10">
+    For 2015+ Vehicles — See If You Qualify in 60 Seconds
+  </p>
+  <a href="#qualification-form"
+     class="bg-green-600 text-white px-10 py-5 rounded-xl font-bold text-xl">
+     Check If I Qualify
+  </a>
+</section>
+
+<!-- FORM SECTION -->
+<section id="qualification-form" class="pb-24 px-4 sm:px-6 lg:px-8 relative z-20 -mt-10">
+  <div class="max-w-2xl mx-auto bg-white rounded-[2rem] shadow-lg border border-slate-100 overflow-hidden">
+
+    <!-- Progress -->
+    <div class="h-2 bg-slate-100 w-full">
+      <div id="progress-bar" class="h-full bg-blue-600 transition-all duration-500" style="width:33%"></div>
+    </div>
+
+    <form id="quote-form"
+          action="https://formsubmit.co/your@email.com"
+          method="POST"
+          class="p-8 space-y-6">
+
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_subject" value="New Warranty Lead">
+      <input type="hidden" name="_template" value="table">
+
+      <!-- STEP 1 -->
+      <div class="form-step" data-step="1">
+        <h3 class="text-2xl font-bold mb-6">Vehicle Information</h3>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <select name="vehicleYear" id="vehicleYear"
+                  class="p-4 border rounded-lg w-full" required></select>
+
+          <input type="text" name="vehicleMake"
+                 placeholder="Make"
+                 class="p-4 border rounded-lg w-full" required>
+        </div>
+
+        <input type="text" name="vehicleModel"
+               placeholder="Model"
+               class="p-4 border rounded-lg w-full mt-4" required>
+
+        <div class="bg-slate-50 p-4 rounded-xl border mt-6">
+          <label class="font-semibold block mb-2">Is this an Electric Vehicle?</label>
+          <div class="flex gap-6">
+            <label><input type="radio" name="isElectric" value="yes"> Yes</label>
+            <label><input type="radio" name="isElectric" value="no" checked> No</label>
+          </div>
+          <p id="ev-warning" class="hidden text-red-600 text-sm mt-2">
+            Electric vehicles are not eligible.
+          </p>
+        </div>
+
+        <button type="button" onclick="nextStep()"
+                class="w-full bg-blue-600 text-white py-4 rounded-lg font-bold mt-6">
+          Continue
+        </button>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="form-step hidden" data-step="2">
+        <h3 class="text-2xl font-bold mb-6">Personal Details</h3>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <input type="text" name="firstName"
+                 placeholder="First Name"
+                 class="p-4 border rounded-lg" required>
+
+          <input type="text" name="lastName"
+                 placeholder="Last Name"
+                 class="p-4 border rounded-lg" required>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 mt-4">
+          <input type="tel" name="phone"
+                 placeholder="Phone"
+                 class="p-4 border rounded-lg" required>
+
+          <select name="state" id="stateSelect"
+                  class="p-4 border rounded-lg" required></select>
+        </div>
+
+        <div id="state-warning"
+             class="hidden text-red-600 text-sm mt-2">
+          This state is not eligible.
+        </div>
+
+        <div class="flex gap-4 mt-6">
+          <button type="button" onclick="prevStep()"
+                  class="w-1/2 bg-slate-200 py-4 rounded-lg font-bold">
+            Back
+          </button>
+
+          <button type="button" onclick="nextStep()"
+                  class="w-1/2 bg-blue-600 text-white py-4 rounded-lg font-bold">
+            Final Step
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="form-step hidden" data-step="3">
+        <h3 class="text-2xl font-bold mb-6">Confirm & Submit</h3>
+
+        <div class="bg-slate-50 p-4 rounded-lg text-sm mb-6">
+          <p>✔ 2015+ vehicles only</p>
+          <p>✔ Licensed agent will call you</p>
+          <p>✔ No credit impact</p>
+        </div>
+
+        <div class="flex gap-4">
+          <button type="button" onclick="prevStep()"
+                  class="w-1/2 bg-slate-200 py-4 rounded-lg font-bold">
+            Back
+          </button>
+
+          <button type="submit"
+                  class="w-1/2 bg-green-600 text-white py-4 rounded-lg font-bold">
+            Complete Request
+          </button>
+        </div>
+      </div>
+
+    </form>
+  </div>
+</section>
+
+<!-- SCRIPT -->
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+let currentStep = 1;
+
+const excludedStates = ['AK','CA','DC','MA','MO','OH','WA','WI'];
+const allStates = [
+'AL','AR','AZ','CO','CT','DE','FL','GA','HI','IA','ID','IL','IN','KS','KY','LA',
+'MD','ME','MI','MN','MS','MT','NC','ND','NE','NH','NJ','NM','NV','NY','OK','OR',
+'PA','RI','SC','SD','TN','TX','UT','VA','VT','WV','WY'
+];
+
+const yearSelect = document.getElementById("vehicleYear");
+yearSelect.innerHTML = "<option value=''>Select Year</option>";
+for(let y = new Date().getFullYear()+1; y >= 2015; y--){
+  yearSelect.innerHTML += `<option value="${y}">${y}</option>`;
+}
+
+const stateSelect = document.getElementById("stateSelect");
+stateSelect.innerHTML = "<option value=''>Select State</option>";
+allStates.forEach(s=>{
+  stateSelect.innerHTML += `<option value="${s}">${s}</option>`;
+});
+
+window.nextStep = function(){
+  if(currentStep === 1){
+    const ev = document.querySelector("input[name='isElectric']:checked").value;
+    if(ev === "yes"){
+      document.getElementById("ev-warning").classList.remove("hidden");
+      return;
+    }
+  }
+
+  if(currentStep === 2){
+    const state = stateSelect.value;
+    if(excludedStates.includes(state)){
+      document.getElementById("state-warning").classList.remove("hidden");
+      return;
+    }
+  }
+
+  document.querySelector(`[data-step="${currentStep}"]`).classList.add("hidden");
+  currentStep++;
+  document.querySelector(`[data-step="${currentStep}"]`).classList.remove("hidden");
+  document.getElementById("progress-bar").style.width = (currentStep*33)+"%";
+}
+
+window.prevStep = function(){
+  document.querySelector(`[data-step="${currentStep}"]`).classList.add("hidden");
+  currentStep--;
+  document.querySelector(`[data-step="${currentStep}"]`).classList.remove("hidden");
+  document.getElementById("progress-bar").style.width = (currentStep*33)+"%";
+}
+
+});
+</script>
+
+</body>
+</html>
